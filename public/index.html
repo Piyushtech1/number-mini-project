@@ -1,0 +1,75 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Counter Buttons</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f0f0;
+      font-family: Arial, sans-serif;
+    }
+    .counter-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: white;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      font-size: 2rem;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #count {
+      font-size: 2rem;
+      font-weight: bold;
+      min-width: 50px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-box">
+    <button id="decrease">-</button>
+    <div id="count">0</div>
+    <button id="increase">+</button>
+  </div>
+
+  <script>
+    const countEl = document.getElementById('count');
+    const incBtn = document.getElementById('increase');
+    const decBtn = document.getElementById('decrease');
+
+    // Load initial count
+    fetch('/api/count')
+      .then(r => r.json())
+      .then(data => countEl.textContent = data.count);
+
+    incBtn.addEventListener('click', () => {
+      fetch('/api/increment', { method: 'POST' })
+        .then(r => r.json())
+        .then(data => countEl.textContent = data.count);
+    });
+
+    decBtn.addEventListener('click', () => {
+      fetch('/api/decrement', { method: 'POST' })
+        .then(r => r.json())
+        .then(data => countEl.textContent = data.count);
+    });
+  </script>
+</body>
+</html>
